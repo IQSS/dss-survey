@@ -42,8 +42,8 @@ survey:
       label: "How much experience do you have using AI agents for research?"
       required: true
       options:
-        - I haven’t tried an AI agent.
-        - I’ve tried an AI agent, but haven’t used one on a research project.
+        - I haven’t tried AI agents.
+        - I’ve tried AI agents, but haven’t used them on a research project.
         - I occasionally use AI agents in my research.
         - I regularly use AI agents in my research.
 
@@ -56,26 +56,55 @@ survey:
       groups:
         - label: Getting started
           options:
-            - label: Set up an AI agent for your research
-              detail: Write instruction files that tell the agent when to ask before installing software and where a particular project keeps its raw data and analysis files.
-            - label: Review and undo an agent’s changes with Git
-              detail: Ask an agent to revise an analysis script. Use Git to see what changed, keep the correction you wanted, and undo an unrelated edit.
-            - label: Check an agent’s work before relying on it
-              detail: Suppose an agent writes code to merge two surveys. Test it on a small example where you know which respondents should match, and check for missing or duplicated records.
+            - label: Set up AI agents and guide them through a first research task
+              detail: >-
+                Create instruction files that tell agents how you work, from your coding conventions and modeling preferences to the visual style you use for project websites.
+                Practice using plan mode to review the steps agents propose, then choose a model and level of reasoning effort suited to the task.
+                For example, give agents a manuscript and a revised estimate, have them find where the old result appears in the abstract, text, and figure captions, and review their proposed edits before they make changes.
+            - label: Review and undo changes agents make with Git
+              detail: >-
+                Use Git to keep track of what agents change in a research project.
+                Have agents show you what changed so you can decide which edits to keep and which to undo.
+                For example, you could restore yesterday’s sample-selection code while keeping today’s edits to the manuscript.
         - label: Building on the basics
           options:
-            - label: Organize a project so you can rerun any step
-              detail: Have an agent set up a command runner. Rebuild just Figure 2 while revising a paper, or rerun the full analysis when a new wave of data arrives.
-            - label: Teach an agent a procedure you use repeatedly
-              detail: Create and test a reusable skill to screen abstracts against your inclusion criteria, extract the same details from each paper, or check an incoming dataset against its codebook.
+            - label: Build a repeatable data-collection workflow
+              detail: >-
+                Have agents build a workflow that collects research data, records where each file came from, and checks what you received.
+                For example, if a survey releases data in waves, agents can write a script that downloads each release, preserves the original files, and checks the variables and units against the documentation.
+                When the next wave arrives or a download is interrupted, you can rerun the workflow and see what’s new, what’s missing, and what needs another attempt.
+            - label: Build a modular workflow for simulations and calibration
+              detail: >-
+                Have agents organize your analysis into steps you can rerun separately, such as preparing data, fitting a model, and producing figures.
+                That makes it easier to run the same analysis on simulated datasets where you know the true effect.
+                For example, you could check how often your model’s 95% intervals contain the true effect, or vary the sample size to estimate statistical power.
+            - label: Check whether agents followed your analysis plan
+              detail: >-
+                Use agents to turn your analysis plan into a shared specification that spells out whom to include, what to estimate, and how to report uncertainty.
+                Give that specification and the same data to two agents working independently, so you can measure agreement without reading every line of code they produce.
+                For example, one could implement the analysis in R and the other in Python, then you could compare their samples, estimates, and confidence intervals and trace any disagreement to the first step where their results differ.
+            - label: Teach agents a procedure you use repeatedly
+              detail: >-
+                Create reusable skills that guide agents through a research workflow from start to finish.
+                A literature review skill, for example, could have agents search several databases, screen abstracts against your inclusion criteria, and build an evidence table with verified citations.
+                Other skills could set up folders and starter files for a new project, independently review an analysis plan against your research question, check an incoming dataset against its codebook, or prepare a replication package and test it in a fresh session.
         - label: More specialized workflows
           options:
             - label: Run long jobs while you’re away
-              detail: Have an agent set up an overnight simulation or a batch of transcripts to process. In the morning, see what finished and restart any failed runs.
+              detail: >-
+                Use agents to set up research tasks that can run on your computer while you’re away.
+                Have them organize the work into a queue and record which jobs finish, so you can see what needs attention when you return.
+                For example, you could queue a few hundred model fits overnight, check the results in the morning, and rerun only the jobs that failed.
             - label: Run an AI model on your own computer
-              detail: Use an agent to set up a local model. Try extracting dates from field notes or summarizing an interview, with the text staying on your computer.
+              detail: >-
+                Use agents to set up a local AI model for research tasks where the data need to stay on your computer.
+                Have them help you choose a model that fits your hardware and check that the workflow can run offline.
+                For example, you could try labeling a small sample of interview excerpts before processing the full collection on your machine.
             - label: Use an AI model to make research measurements
-              detail: Have an agent build a workflow that applies your coding rules to text. For example, code interview passages for barriers to care, then compare the model’s decisions with human judgments.
+              detail: >-
+                Use agents to build a workflow that turns research materials into variables you can analyze.
+                For example, in a study of access to health care, you could have a model flag interview passages where someone needed care but couldn’t get it, such as a patient describing calling three clinics without getting an appointment.
+                Have researchers independently code a sample of the same passages, then compare their labels with the model’s to see which cases it missed or flagged incorrectly.
         - label: Other responses
           options:
             - { label: "A session on another topic", detail: "Suggest one in the final question." }
@@ -107,5 +136,5 @@ survey:
 
     - id: comments
       type: textarea
-      label: "What task from your own research would you like us to use as a worked example with an AI agent?"
+      label: "Which research task would you most like to see worked through in a session you selected?"
       hint: "Optional. A phrase or sentence is enough."
