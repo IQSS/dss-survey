@@ -59,11 +59,11 @@ survey:
             - label: Set up AI agents and guide them through a first research task
               detail: >-
                 Create instruction files that tell agents how you work, from your coding conventions and modeling preferences to the visual style you use for project websites.
-                Practice using plan mode to review the steps agents propose, then choose a model and level of reasoning effort suited to the task.
-                For example, give agents a manuscript and a revised estimate, have them find where the old result appears in the abstract, text, and figure captions, and review their proposed edits before they make changes.
+                Practice using plan mode to review the steps agents propose, then choose an AI model and level of reasoning effort suited to the task.
+                For example, give agents your manuscript and your newly revised result, have them find where the old result appears in the abstract, text, and figure captions, and review their proposed edits before they make changes.
             - label: Review and undo changes agents make with Git
               detail: >-
-                Use Git to keep track of what agents change in a research project.
+                Use Git to keep track of what agents change in your research project.
                 Have agents show you what changed so you can decide which edits to keep and which to undo.
                 For example, you could restore yesterday’s sample-selection code while keeping today’s edits to the manuscript.
         - label: Building on the basics
