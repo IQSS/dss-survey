@@ -45,8 +45,10 @@ local function choices(q, kind)
     end
   end
   if q.groups then
-    for _, g in ipairs(q.groups) do
-      table.insert(out, '<div class="opt-group"><div class="group-label">' .. esc(str(g.label)) .. '</div>')
+    for i, g in ipairs(q.groups) do
+      local heading = q.id .. '-group-' .. i
+      table.insert(out, string.format('<div class="opt-group" role="group" aria-labelledby="%s"><div class="group-label" id="%s">%s</div>',
+        heading, heading, esc(str(g.label))))
       add(g.options)
       table.insert(out, '</div>')
     end

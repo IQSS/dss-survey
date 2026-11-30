@@ -37,31 +37,49 @@ survey:
       show_if: { question: role, value: "Graduate student" }
       options: [G1, G2, G3, G4, G5, G6, G7 or later]
 
+    - id: experience
+      type: radio
+      label: "How much experience do you have using AI agents for research?"
+      required: true
+      options:
+        - I haven’t tried an AI agent.
+        - I’ve tried an AI agent, but haven’t used one on a research project.
+        - I occasionally use AI agents in my research.
+        - I regularly use AI agents in my research.
+
     - id: topics
       type: checkbox
       label: "Which follow-up sessions would you be most likely to attend?"
       hint: "Choose up to four."
       required: true
       max: 4
-      options:
-        - label: Set up an AI agent for your research
-          detail: Write instruction files that tell the agent how you work across projects and what it needs to know about a particular study.
-        - label: Review and undo an agent’s changes with Git
-          detail: See exactly what changed, decide what to keep, and restore an earlier version when needed.
-        - label: Organize a project so you can rerun any step
-          detail: Use an agent to set up a command runner so you can rebuild one figure or rerun the whole analysis.
-        - label: Check an agent’s work before relying on it
-          detail: Test code on examples with known answers and independently verify results that support a research claim.
-        - label: Teach an agent a procedure you use repeatedly
-          detail: Turn a routine, such as checking an incoming dataset, into a reusable skill the agent can apply across projects.
-        - label: Run long jobs while you’re away
-          detail: Use an agent to set up an analysis that runs unattended on your computer and check how it went when you return.
-        - label: Run an AI model on your own computer
-          detail: Set up a local model so you can work with data that need to stay on your machine.
-        - label: Use an AI model to make research measurements
-          detail: Decide what you want the model to measure, try it on a task such as coding text, and check its judgments against human ratings.
-        - { label: "A session on another topic", detail: "Suggest one in the final question." }
-        - { label: "I’m unlikely to attend a follow-up session", detail: "Select this option on its own.", exclusive: true }
+      groups:
+        - label: Getting started
+          options:
+            - label: Set up an AI agent for your research
+              detail: Write instruction files that tell the agent when to ask before installing software and where a particular project keeps its raw data and analysis files.
+            - label: Review and undo an agent’s changes with Git
+              detail: Ask an agent to revise an analysis script. Use Git to see what changed, keep the correction you wanted, and undo an unrelated edit.
+            - label: Check an agent’s work before relying on it
+              detail: Suppose an agent writes code to merge two surveys. Test it on a small example where you know which respondents should match, and check for missing or duplicated records.
+        - label: Building on the basics
+          options:
+            - label: Organize a project so you can rerun any step
+              detail: Have an agent set up a command runner. Rebuild just Figure 2 while revising a paper, or rerun the full analysis when a new wave of data arrives.
+            - label: Teach an agent a procedure you use repeatedly
+              detail: Create and test a reusable skill to screen abstracts against your inclusion criteria, extract the same details from each paper, or check an incoming dataset against its codebook.
+        - label: More specialized workflows
+          options:
+            - label: Run long jobs while you’re away
+              detail: Have an agent set up an overnight simulation or a batch of transcripts to process. In the morning, see what finished and restart any failed runs.
+            - label: Run an AI model on your own computer
+              detail: Use an agent to set up a local model. Try extracting dates from field notes or summarizing an interview, with the text staying on your computer.
+            - label: Use an AI model to make research measurements
+              detail: Have an agent build a workflow that applies your coding rules to text. For example, code interview passages for barriers to care, then compare the model’s decisions with human judgments.
+        - label: Other responses
+          options:
+            - { label: "A session on another topic", detail: "Suggest one in the final question." }
+            - { label: "I’m unlikely to attend a follow-up session", detail: "Choose this option on its own.", exclusive: true }
 
     - id: formats
       type: radio
@@ -89,5 +107,5 @@ survey:
 
     - id: comments
       type: textarea
-      label: "Is there a research task you’d like us to work through with an AI agent in a follow-up session?"
+      label: "What task from your own research would you like us to use as a worked example with an AI agent?"
       hint: "Optional. A phrase or sentence is enough."
