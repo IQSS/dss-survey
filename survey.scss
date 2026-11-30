@@ -38,7 +38,12 @@ $survey-btn-ink: if(lightness($body-bg) > 50%, #fff, $body-bg);
 .opt-group { display: grid; margin-bottom: 8px; break-inside: avoid; }
 // Grouped options flow as newspaper columns, so each group keeps its own height and the groups stack.
 .opts.cols:has(.opt-group) { display: block; columns: 2 260px; column-gap: 20px; }
-.group-label { font: 600 question-font-size(1rem)/1.4 $headings-font-family; color: $dss-heading-color; margin: 4px 0 2px; }
+.group-label,
+[data-survey="ai-followup-2026"] [data-q="topics"] .opt > span {
+  font: 600 question-font-size(1rem)/1.4 $headings-font-family;
+  color: $dss-heading-color;
+}
+.group-label { margin: 4px 0 2px; }
 .opts:not(.cols) > .opt-group + .opt-group { border-top: 1px solid $dss-rule; padding-top: 12px; }
 .opt { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; cursor: pointer; font-size: question-font-size(1.0625rem); line-height: 1.45; }
 .opt input[type="radio"], .opt input[type="checkbox"] { flex: none; width: 16px; height: 16px; margin: 3px 0 0; accent-color: $dss-blue; }
@@ -46,6 +51,25 @@ $survey-btn-ink: if(lightness($body-bg) > 50%, #fff, $body-bg);
 .opt:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
 .opt-other { align-items: center; }
 .opt-other .other-text { max-width: 320px; }
+
+// Section colors come from the research guide's research-process map.
+#survey-form[data-survey="ai-followup-2026"] [data-q="topics"] {
+  $light-mode: lightness($body-bg) > 50%;
+  .opts { gap: 12px; }
+  .opt-group {
+    padding: 12px clamp(10px, 2vw, 18px);
+    margin: 0;
+    border: 0;
+    border-radius: 4px;
+    background: $dss-footnote-bg;
+  }
+  .opt-group:nth-child(1) { background: if($light-mode, mix(#456e96, #eef2f5, 8%), #2a3442); }
+  .opt-group:nth-child(2) { background: if($light-mode, mix(#806781, #eee8f2, 8%), #393047); }
+  .opt-group:nth-child(3) { background: if($light-mode, mix(#657e69, #f4f6f4, 12%), mix(#9eceac, $dss-light, 12%)); }
+  .group-label { margin: 0 0 4px; font-size: question-font-size(1.1875rem); }
+  .opt { padding-block: 8px; }
+  .opt small { font-family: $dss-reading-font; font-weight: 400; line-height: 1.45; }
+}
 
 #survey-form select, #survey-form textarea, #survey-form input[type="text"], #survey-form input[type="email"] {
   font: 400 question-font-size(1rem)/1.45 $dss-reading-font; color: $dss-reading-color; background: $body-bg;
