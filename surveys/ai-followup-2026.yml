@@ -58,7 +58,7 @@ survey:
           options:
             - label: Set up AI agents and guide them through a first research task
               detail: >-
-                Create instruction files that tell agents how you work, from your coding conventions and modeling preferences to the visual style you use for project websites.
+                Create instruction files that tell agents how you work, from how you organize field notes and cite interview excerpts to your coding conventions, modeling preferences, and the visual style you use for project websites.
                 Practice using plan mode to review the steps agents propose, then choose an AI model and level of reasoning effort suited to the task.
                 For example, give agents your manuscript and your newly revised result, have them find where the old result appears in the abstract, text, and figure captions, and review their proposed edits before they make changes.
             - label: Review and undo changes agents make with Git
@@ -73,6 +73,12 @@ survey:
                 Have agents build a workflow that collects research data, records where each file came from, and checks what you received.
                 For example, if a survey releases data in waves, agents can write a script that downloads each release, preserves the original files, and checks the variables and units against the documentation.
                 When the next wave arrives or a download is interrupted, you can rerun the workflow and see what’s new, what’s missing, and what needs another attempt.
+                If you’re building an archive of city council minutes, the same workflow could save the original PDFs, record the meeting date and source URL for each, and flag meetings for which no minutes were found.
+            - label: Use AI to help code interviews and documents
+              detail: >-
+                Use agents to build a workflow in which an AI model applies your coding criteria to interviews, field notes, or other research materials.
+                For example, in a study of access to health care, you could have a model flag interview passages where someone needed care but couldn’t get it, such as a patient describing calling three clinics without getting an appointment.
+                Have researchers independently code a sample of the same passages, then compare their labels with the model’s to see which cases it missed or flagged incorrectly.
             - label: Build a modular workflow for simulations and calibration
               detail: >-
                 Have agents organize your analysis into steps you can rerun separately, such as preparing data, fitting a model, and producing figures.
@@ -87,6 +93,7 @@ survey:
               detail: >-
                 Create reusable skills that guide agents through a research workflow from start to finish.
                 A literature review skill, for example, could have agents search several databases, screen abstracts against your inclusion criteria, and build an evidence table with verified citations.
+                A quotation-checking skill could locate each interview quotation from a draft in its source transcript, flag differences in wording, and show the surrounding exchange so you can judge whether the excerpt preserves the speaker’s meaning.
                 Other skills could set up folders and starter files for a new project, independently review an analysis plan against your research question, check an incoming dataset against its codebook, or prepare a replication package and test it in a fresh session.
         - label: More specialized workflows
           options:
@@ -100,11 +107,6 @@ survey:
                 Use agents to set up a local AI model for research tasks where the data need to stay on your computer.
                 Have them help you choose a model that fits your hardware and check that the workflow can run offline.
                 For example, you could try labeling a small sample of interview excerpts before processing the full collection on your machine.
-            - label: Use an AI model to make research measurements
-              detail: >-
-                Use agents to build a workflow that turns research materials into variables you can analyze.
-                For example, in a study of access to health care, you could have a model flag interview passages where someone needed care but couldn’t get it, such as a patient describing calling three clinics without getting an appointment.
-                Have researchers independently code a sample of the same passages, then compare their labels with the model’s to see which cases it missed or flagged incorrectly.
         - label: Other responses
           options:
             - { label: "A session on another topic", detail: "Suggest one in the final question." }
