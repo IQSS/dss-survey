@@ -52,6 +52,20 @@ $survey-btn-ink: if(lightness($body-bg) > 50%, #fff, $body-bg);
 .opt-other { align-items: center; }
 .opt-other .other-text { max-width: 320px; }
 
+// Use the question or option group's own surface for its reading contrast.
+@mixin survey-reading-colors($surface) {
+  --survey-prose: #{dss-light-ink(#373028, $surface, $dss-light-body-contrast)};
+  --survey-heading: #{dss-light-ink(#3f3933, $surface, .9 * $dss-light-body-contrast)};
+}
+@if dss-luminance($body-bg) > .5 {
+  body.quarto-light #survey-form {
+    fieldset { @include survey-reading-colors($dss-light); color: var(--survey-prose); }
+    :is(.q, .group-label), &[data-survey="ai-followup-2026"] [data-q="topics"] .opt > span { color: var(--survey-heading); }
+    .opt small { color: var(--survey-prose); }
+    :is(input[type="text"], input[type="email"], textarea, select) { color: var(--dss-reading-color); }
+  }
+}
+
 // Section colors come from the research guide's research-process map.
 #survey-form[data-survey="ai-followup-2026"] [data-q="topics"] {
   $light-mode: lightness($body-bg) > 50%;
@@ -63,9 +77,15 @@ $survey-btn-ink: if(lightness($body-bg) > 50%, #fff, $body-bg);
     border-radius: 4px;
     background: $dss-footnote-bg;
   }
-  .opt-group:nth-child(1) { background: if($light-mode, mix(#456e96, #eef2f5, 8%), #2a3442); }
-  .opt-group:nth-child(2) { background: if($light-mode, mix(#806781, #eee8f2, 8%), #393047); }
-  .opt-group:nth-child(3) { background: if($light-mode, mix(#657e69, #f4f6f4, 12%), mix(#9eceac, $dss-light, 12%)); }
+  .opt-group:nth-child(1) {
+    @if $light-mode { @include survey-reading-colors(mix(#456e96, #eef2f5, 8%)); }
+    background: if($light-mode, mix(#456e96, #eef2f5, 8%), #2a3442); }
+  .opt-group:nth-child(2) {
+    @if $light-mode { @include survey-reading-colors(mix(#806781, #eee8f2, 8%)); }
+    background: if($light-mode, mix(#806781, #eee8f2, 8%), #393047); }
+  .opt-group:nth-child(3) {
+    @if $light-mode { @include survey-reading-colors(mix(#657e69, #f4f6f4, 12%)); }
+    background: if($light-mode, mix(#657e69, #f4f6f4, 12%), mix(#9eceac, $dss-light, 12%)); }
   .group-label { margin: 0 0 4px; font-size: question-font-size(1.1875rem); }
   .opt { padding-block: 8px; }
   .opt small { font-family: $dss-reading-font; font-weight: 400; line-height: 1.45; }
