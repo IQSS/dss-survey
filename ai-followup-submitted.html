@@ -43,9 +43,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-29518f4377f01f4fdcc517c7b887e5fd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-03ef4e5dc5d5f96cdf80931f2f901861.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-09a34508579920fb7ff2e2a6bba4cf4e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-03ef4e5dc5d5f96cdf80931f2f901861.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-85f3d85535480fcfea134f8cdaa6e858.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f36f99e6c25612c18fe831f3f52b6ece.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-85f3d85535480fcfea134f8cdaa6e858.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -410,6 +410,17 @@ ul.task-list li input[type="checkbox"] {
     mark();
   });
 })();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Inline code also marks filenames and commands. Only standalone product
+  // names use the software-name ink; linked names keep the inline-code color.
+  const tools = new Set(["Claude", "Claude Code", "Codex", "Git", "Python", "Quarto", "R",
+    "Word", "just", "pueue", "targets"]);
+  for (const code of document.querySelectorAll("#quarto-document-content code:not(a code, pre code)")) {
+    if (tools.has(code.textContent)) code.setAttribute("data-tool-name", "");
+  }
+});
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
