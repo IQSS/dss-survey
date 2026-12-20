@@ -181,7 +181,7 @@
   failure.className = 'send-failure';
   failure.hidden = true;
   failure.innerHTML = '<p>Your answers have not reached us yet. Please try again, or ' +
-    '<a href="https://www.iq.harvard.edu/data-science-services/contact-us">write to us</a>.</p>' +
+    '<a href="https://www.iq.harvard.edu/services/data-science/data_science_services_contact_us/">write to us</a>.</p>' +
     '<div class="actions"><button type="button" class="dss-btn">Try again</button><span class="status" role="status"></span></div>';
   thanks.append(failure);
   const retry = failure.querySelector('button');
